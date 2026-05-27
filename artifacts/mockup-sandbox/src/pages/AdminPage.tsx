@@ -243,10 +243,8 @@ export function AdminPage() {
       <div className="bg-white border-b border-gray-200 sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-7 h-7 bg-amber-600 rounded-sm flex items-center justify-center">
-              <span className="text-white font-bold text-xs">SN</span>
-            </div>
-            <span className="font-bold text-gray-900">Lead Dashboard</span>
+            <img src={`${import.meta.env.BASE_URL}shine-native-logo.png`} alt="Shine Native" className="h-8 w-auto" />
+            <span className="font-bold text-gray-900 hidden sm:block">Lead Dashboard</span>
           </div>
           <div className="flex items-center gap-3">
             <span className="text-sm text-gray-500 hidden sm:block">{username}</span>

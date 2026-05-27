@@ -17,11 +17,8 @@ export function Navbar() {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-amber-600 rounded-sm flex items-center justify-center">
-              <span className="text-white font-bold text-sm">SN</span>
-            </div>
-            <span className="font-bold text-xl text-gray-900 tracking-tight">Shine Native</span>
+          <Link href="/" className="flex items-center">
+            <img src={`${import.meta.env.BASE_URL}shine-native-logo.png`} alt="Shine Native" className="h-12 w-auto" />
           </Link>
 
           <div className="hidden md:flex items-center gap-8">
@@ -88,11 +85,8 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-amber-600 rounded-sm flex items-center justify-center">
-                <span className="text-white font-bold text-sm">SN</span>
-              </div>
-              <span className="font-bold text-xl text-white">Shine Native</span>
+            <div className="mb-4">
+              <img src={`${import.meta.env.BASE_URL}shine-native-logo.png`} alt="Shine Native" className="h-14 w-auto brightness-0 invert" />
             </div>
             <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
               Building homes that inspire. Premium residential developments across Navi Mumbai, crafted for the way you live.
