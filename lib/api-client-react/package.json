@@ -7,7 +7,11 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@tanstack/react-query": "catalog:"
+    "@tanstack/react-query": "catalog:",
+    "@types/bcryptjs": "^3.0.0",
+    "@types/express-session": "^1.19.0",
+    "bcryptjs": "^3.0.3",
+    "express-session": "^1.19.0"
   },
   "peerDependencies": {
     "react": ">=18"
