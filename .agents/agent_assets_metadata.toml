@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "rkNDWlHEmJfFkxpNIWNYr"
+uri = "file://handoff.md"
+type = "text"
+title = "Shine Native — Project Handoff"
