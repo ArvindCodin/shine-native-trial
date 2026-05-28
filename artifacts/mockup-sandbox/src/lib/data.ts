@@ -1,6 +1,6 @@
 // ─── Site-wide config ──────────────────────────────────────────────────────
 // Update these two values when going live:
-export const WHATSAPP_NUMBER = "912227421000"; // client's WhatsApp number (no + or spaces)
+export const WHATSAPP_NUMBER = "917574002531"; // client's WhatsApp number (with country code, no + or spaces)
 export const COMPANY_BROCHURE_URL = ""; // paste the PDF URL here when ready (Google Drive, Dropbox, etc.)
 // ───────────────────────────────────────────────────────────────────────────
 

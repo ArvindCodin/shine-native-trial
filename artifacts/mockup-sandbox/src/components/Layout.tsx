@@ -145,7 +145,7 @@ export function Footer() {
 export function WhatsAppButton() {
   return (
     <a
-      href="https://wa.me/912227421000?text=Hi%2C%20I%27m%20interested%20in%20your%20properties."
+      href="https://wa.me/917574002531?text=Hi%2C%20I%27m%20interested%20in%20your%20properties."
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white rounded-full w-14 h-14 flex items-center justify-center shadow-lg transition-all hover:scale-110"
