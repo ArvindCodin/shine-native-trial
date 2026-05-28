@@ -202,6 +202,7 @@ export function HomePage() {
                 leadType="nri_desk"
                 title="NRI Enquiry"
                 subtitle="Our NRI specialist will call you within 24 hours."
+                dark
               />
             </div>
           </div>
