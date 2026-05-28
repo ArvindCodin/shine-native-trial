@@ -44,6 +44,25 @@ router.get("/leads", requireAuth, async (req, res) => {
   }
 });
 
+router.get("/leads/stats", requireAuth, async (req, res) => {
+  try {
+    const allLeads = await db.select().from(leadsTable);
+    const stats = {
+      total: allLeads.length,
+      byStatus: {} as Record<string, number>,
+      byType: {} as Record<string, number>,
+    };
+    for (const lead of allLeads) {
+      stats.byStatus[lead.status] = (stats.byStatus[lead.status] || 0) + 1;
+      stats.byType[lead.leadType] = (stats.byType[lead.leadType] || 0) + 1;
+    }
+    res.json(stats);
+  } catch (err) {
+    req.log.error({ err }, "Failed to fetch lead stats");
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
 router.patch("/leads/:id", requireAuth, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) {

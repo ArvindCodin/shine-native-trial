@@ -52,6 +52,12 @@ export interface LeadsListResponse {
   limit: number;
 }
 
+export interface LeadStatsResponse {
+  total: number;
+  byStatus: Record<string, number>;
+  byType: Record<string, number>;
+}
+
 export const api = {
   createLead: (data: CreateLeadPayload) =>
     apiFetch<Lead>("/leads", { method: "POST", body: JSON.stringify(data) }),
@@ -64,6 +70,8 @@ export const api = {
     if (params?.limit) q.set("limit", String(params.limit));
     return apiFetch<LeadsListResponse>(`/leads?${q}`);
   },
+
+  getLeadStats: () => apiFetch<LeadStatsResponse>("/leads/stats"),
 
   updateLead: (id: number, data: { status?: LeadStatus; notes?: string }) =>
     apiFetch<Lead>(`/leads/${id}`, { method: "PATCH", body: JSON.stringify(data) }),

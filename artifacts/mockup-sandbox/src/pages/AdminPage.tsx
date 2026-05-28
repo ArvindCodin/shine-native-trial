@@ -179,6 +179,7 @@ export function AdminPage() {
   const [username, setUsername] = useState("");
   const [leads, setLeads] = useState<Lead[]>([]);
   const [total, setTotal] = useState(0);
+  const [stats, setStats] = useState<{ total: number; byStatus: Record<string, number>; byType: Record<string, number> } | null>(null);
   const [loading, setLoading] = useState(false);
   const [statusFilter, setStatusFilter] = useState("");
   const [typeFilter, setTypeFilter] = useState("");
@@ -212,8 +213,17 @@ export function AdminPage() {
     }
   }, [statusFilter, typeFilter, page]);
 
+  const fetchStats = useCallback(async () => {
+    try {
+      const s = await api.getLeadStats();
+      setStats(s);
+    } catch {
+      // ignore
+    }
+  }, []);
+
   useEffect(() => { void checkAuth(); }, [checkAuth]);
-  useEffect(() => { if (authed) void fetchLeads(); }, [authed, fetchLeads]);
+  useEffect(() => { if (authed) { void fetchLeads(); void fetchStats(); } }, [authed, fetchLeads, fetchStats]);
 
   const handleLogout = async () => {
     await api.logout();
@@ -223,6 +233,7 @@ export function AdminPage() {
   const handleUpdate = async (id: number, status: LeadStatus, notes: string) => {
     await api.updateLead(id, { status, notes });
     setLeads((prev) => prev.map((l) => l.id === id ? { ...l, status, notes } : l));
+    void fetchStats();
   };
 
   if (authed === null) {
@@ -233,9 +244,9 @@ export function AdminPage() {
     return <LoginForm onLogin={() => { setAuthed(true); void checkAuth(); }} />;
   }
 
-  const newCount = leads.filter((l) => l.status === "new").length;
-  const visitCount = leads.filter((l) => l.leadType === "book_visit").length;
-  const convertedCount = leads.filter((l) => l.status === "converted").length;
+  const newCount = stats?.byStatus?.new ?? leads.filter((l) => l.status === "new").length;
+  const visitCount = stats?.byType?.book_visit ?? leads.filter((l) => l.leadType === "book_visit").length;
+  const convertedCount = stats?.byStatus?.converted ?? leads.filter((l) => l.status === "converted").length;
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -256,10 +267,10 @@ export function AdminPage() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Stats */}
+        {/* Stats — accurate counts from the full database */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
           {[
-            { label: "Total Leads", value: total, color: "bg-blue-600", icon: <Users size={20} className="text-white" /> },
+            { label: "Total Leads", value: stats?.total ?? total, color: "bg-blue-600", icon: <Users size={20} className="text-white" /> },
             { label: "New / Unread", value: newCount, color: "bg-amber-500", icon: <Clock size={20} className="text-white" /> },
             { label: "Site Visits", value: visitCount, color: "bg-purple-600", icon: <Calendar size={20} className="text-white" /> },
             { label: "Converted", value: convertedCount, color: "bg-green-600", icon: <CheckCircle size={20} className="text-white" /> },
