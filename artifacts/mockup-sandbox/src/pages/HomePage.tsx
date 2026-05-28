@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { ArrowRight, Shield, Award, Users, ChevronRight } from "lucide-react";
+import { ArrowRight, Shield, Award, Users, ChevronRight, Download } from "lucide-react";
 import { projects, statusLabels, statusColors, formatPrice } from "../lib/data";
 import { LeadForm } from "../components/LeadForm";
+import { BrochureModal } from "../components/BrochureModal";
 
 export function HomePage() {
   const [heroFormOpen, setHeroFormOpen] = useState(false);
+  const [brochureOpen, setBrochureOpen] = useState(false);
   const featuredProjects = projects.slice(0, 3);
 
   return (
@@ -218,9 +220,19 @@ export function HomePage() {
             <Link href="/contact" className="border-2 border-white text-white font-bold px-8 py-3 rounded-lg hover:bg-white/10 transition-colors">
               Talk to an Expert
             </Link>
+            <button
+              onClick={() => setBrochureOpen(true)}
+              className="flex items-center gap-2 bg-white/20 hover:bg-white/30 border border-white/50 text-white font-bold px-8 py-3 rounded-lg transition-colors"
+            >
+              <Download size={16} /> Download Brochure
+            </button>
           </div>
         </div>
       </section>
+
+      {brochureOpen && (
+        <BrochureModal onClose={() => setBrochureOpen(false)} />
+      )}
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { MapPin, Calendar, Building2, FileText, Download, ChevronLeft, CheckCirc
 import { projects, statusLabels, statusColors, formatPrice } from "../lib/data";
 import { LeadForm } from "../components/LeadForm";
 import { EmiCalculator } from "../components/EmiCalculator";
+import { BrochureModal } from "../components/BrochureModal";
 
 export function ProjectDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -11,6 +12,7 @@ export function ProjectDetailPage() {
   const [activeImage, setActiveImage] = useState(0);
   const [showEnquiry, setShowEnquiry] = useState(false);
   const [showVisit, setShowVisit] = useState(false);
+  const [showBrochure, setShowBrochure] = useState(false);
   const [activeTab, setActiveTab] = useState<"overview" | "floorplans" | "amenities" | "emi">("overview");
 
   if (!project) {
@@ -24,21 +26,6 @@ export function ProjectDetailPage() {
     );
   }
 
-  const handleBrochureDownload = () => {
-    fetch("/api/leads", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: "Brochure Download",
-        phone: "N/A",
-        leadType: "brochure_download",
-        projectName: project.name,
-        projectId: project.id,
-        source: "website",
-      }),
-    }).catch(() => {});
-    alert("Our team will send the brochure to your email. Please contact us to receive it.");
-  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -215,7 +202,7 @@ export function ProjectDetailPage() {
                     Book a Visit
                   </button>
                   <button
-                    onClick={handleBrochureDownload}
+                    onClick={() => setShowBrochure(true)}
                     className="w-full flex items-center justify-center gap-2 border border-gray-200 text-gray-700 hover:bg-gray-50 font-medium py-3 rounded-xl transition-colors text-sm"
                   >
                     <Download size={16} /> Download Brochure
@@ -272,6 +259,14 @@ export function ProjectDetailPage() {
             />
           </div>
         </div>
+      )}
+
+      {showBrochure && (
+        <BrochureModal
+          projectName={project.name}
+          projectId={project.id}
+          onClose={() => setShowBrochure(false)}
+        />
       )}
     </div>
   );
