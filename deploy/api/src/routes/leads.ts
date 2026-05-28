@@ -1,5 +1,5 @@
 import { Router, type IRouter } from "express";
-import { db, leadsTable, insertLeadSchema, updateLeadSchema } from "./lib-db/src/index.js";
+import { db, leadsTable, insertLeadSchema, updateLeadSchema } from "../../lib-db/src/index.js";
 import { eq, desc, and, count, SQL } from "drizzle-orm";
 import { requireAuth } from "../middleware/auth";
 

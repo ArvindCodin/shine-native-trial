@@ -1,6 +1,6 @@
 import { Router, type IRouter } from "express";
 import bcrypt from "bcryptjs";
-import { db, adminTable } from "./lib-db/src/index.js";
+import { db, adminTable } from "../../lib-db/src/index.js";
 import { eq } from "drizzle-orm";
 import type { Request } from "express";
 
